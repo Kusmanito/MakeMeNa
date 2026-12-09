@@ -6,7 +6,7 @@
   --muted: #3e5870;
   --surface: #f4f9fc;
   --line: #d3e2ec;
-  --accent: #c99e88;
+  --accent: #c79a85;
   --heading: Lora, Georgia, serif;
   font-family: Montserrat, Arial, sans-serif;
   color: var(--ink);
@@ -213,3 +213,181 @@ dd { margin: 0; white-space: nowrap; }
   .topic-grid article + article { border-left: 0; border-top: 1px solid var(--line); padding-top: 15px; }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; } }
+
+/* Coordinates follow the 1440 × 900 desktop artboards. At narrow widths the content reflows. */
+.desktop-break { display: none; }
+.benefits li { display: flex; align-items: center; gap: 10px; }
+.benefits svg { width: 18px; height: 18px; flex: none; }
+.map-icon { width: 44px; height: 44px; display: none; }
+.visit .detail-photo { display: none; }
+
+@media (min-width: 1081px) {
+  body {
+    width: 1440px;
+    min-height: max(900px, calc(100svh / var(--artboard-scale, 1)));
+    zoom: var(--artboard-scale, 1);
+    color: #2f4d64;
+  }
+  .page-art { height: 900px; }
+  .page-art-left, .page-art-right { width: 1440px; }
+  .header {
+    width: 100%;
+    height: 112px;
+    position: relative;
+    background: rgb(233 241 247 / .76);
+  }
+  .header-inner.wrap {
+    position: relative;
+    width: 100%;
+    height: 112px;
+    min-height: 0;
+    display: block;
+    border: 0;
+  }
+  .header-inner::after {
+    content: "";
+    position: absolute;
+    inset: auto 80px 0;
+    height: 1px;
+    background: #d3e2ec;
+    pointer-events: none;
+  }
+  .brand { position: absolute; inset: 10px auto auto 80px; width: 154px; height: 80px; margin: 0; display: grid; place-items: center; }
+  .brand img { width: 154px; height: 80px; object-fit: contain; transform: scale(1.7); }
+  .header-inner nav { position: static; display: block; margin: 0; }
+  .header-inner nav a {
+    position: absolute;
+    top: 31px;
+    left: var(--nav-x);
+    width: var(--nav-w);
+    height: 38px;
+    display: grid;
+    place-items: center;
+    font-size: 16px;
+    padding: 0;
+  }
+  nav a:nth-child(1) { --nav-x: 281px; --nav-w: 105px; }
+  nav a:nth-child(2) { --nav-x: 393px; --nav-w: 92px; }
+  nav a:nth-child(3) { --nav-x: 492px; --nav-w: 89px; }
+  nav a:nth-child(4) { --nav-x: 584px; --nav-w: 104px; }
+  nav a:nth-child(5) { --nav-x: 701px; --nav-w: 94px; }
+  .phone { position: absolute; left: 849px; top: 29px; gap: 6px; font-size: 16px; }
+  .phone a { font: 16px/21px Arial, sans-serif; }
+  .phone span { font-size: 11px; }
+  .social {
+    position: absolute;
+    top: 31px;
+    left: 1003px;
+    height: 38px;
+    padding-left: 17px;
+    gap: 8px;
+  }
+  .social img { width: 32px; height: 32px; }
+  .social a:nth-child(2) img { width: 38px; height: 35px; }
+  .header-button { position: absolute; left: 1163px; top: 27px; width: 197px; height: 46px; font-size: 13px; }
+  main.wrap { width: 1440px; min-height: 788px; padding: 0; }
+  h1 { font-size: 76px; letter-spacing: 0; }
+  h2 { font-size: 40px; }
+  .intro { font-size: 26px; }
+  .split { display: block; }
+  .split > div, .split > .photo { position: absolute; }
+
+  .home-hero { position: static; display: block; min-height: 0; }
+  .home-copy { position: absolute; left: 623px; top: 102px; width: 735px; padding: 0; }
+  .home-copy h1 { font-size: 94px; line-height: .8; }
+  .home-copy .intro { max-width: none; font-size: 31px; line-height: 1.27; margin: 15px 0 9px; }
+  .desktop-break { display: inline; }
+  .home-copy .button { width: 302px; min-height: 69px; font-size: 29px; }
+  .benefits { margin-top: 21px; gap: 20px; font-size: 14px; }
+  .benefits li { min-width: 184px; }
+  .benefits li + li { padding-left: 22px; }
+
+  .about-copy { left: 155px; top: 31px; width: 565px; }
+  .about h1 { font-size: 43px; white-space: nowrap; }
+  .about .intro { max-width: 520px; font: italic 30px/1.26 var(--heading); margin: 5px 0 3px; }
+  .about-copy > p:not(.intro) { max-width: 510px; font: italic 22px/1.08 var(--heading); margin: 4px 0 20px; }
+  .about > .photo { left: 731px; top: 75px; width: 629px; height: 323px; }
+  .about .photo, .visit .photo { border: 0; border-radius: 25px; box-shadow: 0 3px 4px #56758a55; max-width: none; }
+  .visit { display: contents; }
+  .visit-copy { position: absolute; left: 189px; top: 500px; }
+  .visit-copy h2 { font-size: 38px; }
+  .map-icon { display: block; position: absolute; left: -74px; top: 2px; }
+  .visit address { margin: 16px 0 9px; font-size: 20px; }
+  .visit address span { font-size: 17px; }
+  .visit .button { width: 274px; }
+  .visit .photo { position: absolute; }
+  .visit .lounge-photo { left: 806px; top: 531px; width: 301px; height: 224px; object-position: 88% 50%; }
+  .visit .detail-photo { display: block; left: 1043px; top: 480px; width: 234px; height: 172px; object-position: 100% 50%; }
+
+  .services > h1 { position: absolute; top: 32px; inset-inline: 0; }
+  .services > .intro { position: absolute; top: 112px; inset-inline: 0; margin: 0; font-size: 31px; color: #7699af; }
+  .carousel { position: absolute; top: 174px; left: 90px; width: 1260px; }
+  .service-grid { gap: 15px; }
+  .service-card { height: 469px; padding: 13px 13px 22px; border: 0; border-radius: 32px; }
+  .service-card img { height: 220px; aspect-ratio: auto; border-radius: 24px; }
+  .service-card img[src$="/manicure.jpg"] { object-position: 50% 70%; }
+  .service-card img[src$="/pedicure.jpg"] { object-position: 50% 74%; }
+  .service-card h2 { font-size: 38px; margin: 18px 13px 13px; }
+  .service-card dl { margin-inline: 13px; font-size: 18px; }
+  .service-card dl div { padding-block: 9px; }
+  .service-card .button { width: 210px; font-size: 21px; white-space: nowrap; }
+  .arrow { top: 214px; width: 40px; height: 40px; }
+  .prev { left: -66px; }
+  .next { right: -66px; }
+  .dots { margin: 9px 0 0; gap: 0; }
+  .dots button { width: 24px; }
+  .dots button::after { background: #91aabb; }
+  .dots button[aria-pressed="true"]::after { background: #c79a85; width: 10px; height: 10px; }
+
+  .promos > div { left: 141px; top: 119px; width: 570px; }
+  .promos h1 { font-size: 90px; }
+  .promos hr { margin-block: 19px 30px; }
+  .promos h2 { font-size: 46px; }
+  .promos .intro { font-size: 23px; margin: 17px 0 31px; }
+  .promos .button { width: 268px; height: 58px; font-size: 18px; }
+  .promos > .photo { left: 772px; top: 132px; width: 548px; height: 426px; max-height: none; border-width: 12px; border-radius: 36px; }
+  .examples-link { position: absolute; left: 141px; top: 636px; margin: 0; }
+
+  .examples { position: absolute; left: 120px; top: 50px; width: 1200px; }
+  .examples-intro { height: 200px; margin: 0 0 38px; grid-template-columns: 710px 470px; gap: 20px; }
+  .examples h1 { font-size: 78px; }
+  .examples-intro p:not(.badge) { font-size: 19px; }
+  .examples-photos { gap: 10px; }
+  .examples-photos .photo { width: 230px; height: 196px; border-width: 6px; border-radius: 26px; }
+  .badge { margin-block: 22px 14px; padding: 8px 18px; font-size: 13px; }
+  .offer-grid { gap: 24px; }
+  .offer { height: 330px; padding: 28px 27px 22px; border-radius: 26px; }
+  .offer .tag { font-size: 14px; }
+  .offer .amount { font-size: 60px; margin-top: 23px; }
+  .offer hr { width: 48px; margin: 14px 0 24px; }
+  .offer h2 { max-width: none; font-size: 34px; margin-bottom: 8px; }
+  .offer > p:last-child { max-width: 275px; font-size: 16px; line-height: 1.25; }
+  .booking { margin-top: 24px; min-height: 109px; padding: 16px 28px; }
+  .booking h2 { font-size: 29px; }
+  .booking > div:last-child { width: 327px; border-left: 1px solid var(--line); padding-left: 33px; }
+
+  .masters { position: absolute; left: 110px; top: 2px; width: 1220px; }
+  .masters h1 { font-size: 61px; margin: 0 0 27px; line-height: 1.05; }
+  .master-grid { gap: 18px 20px; }
+  .master { height: 308px; padding: 16px 24px; }
+  .master-intro { gap: 24px; min-height: 113px; margin-bottom: 6px; }
+  .master-intro img { width: 113px; height: 113px; flex: 0 0 113px; }
+  .master h2 { font-size: 27px; margin-bottom: 5px; }
+  .master p { font-size: 16px; line-height: 18.5px; }
+  .master-intro p { font-size: 15px; }
+  .master-intro hr { width: 386px; margin-block: 5px; }
+  .master > p + p { margin-top: 5px; }
+
+  .training > div { left: 120px; top: 42px; }
+  .training h1 { font-size: 72px; line-height: 1.07; }
+  .training hr { margin: 23px 0 24px; }
+  .training p { font-size: 21px; line-height: 1.27; margin: 0 0 28px; }
+  .training .button { width: 284px; height: 54px; justify-content: flex-start; font-size: 17px; }
+  .training > .photo { left: 733px; top: 52px; width: 587px; height: 363px; border: 10px solid #f8fbfd; }
+  .topics { position: absolute; left: 120px; top: 485px; width: 1200px; margin: 0; }
+  .topics > h2 { font-size: 35px; margin: 0 0 25px; }
+  .topic-grid { height: 155px; padding-block: 23px; }
+  .topic-grid article { padding-inline: 28px; }
+  .topic-grid h3 { font-size: 27px; }
+  .topic-grid p { font-size: 16px; }
+}

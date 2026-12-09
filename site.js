@@ -1,3 +1,10 @@
+const desktop = matchMedia('(min-width: 1081px)');
+function syncArtboardScale() {
+  const scale = desktop.matches ? document.documentElement.clientWidth / 1440 : 1;
+  document.documentElement.style.setProperty('--artboard-scale', scale);
+}
+syncArtboardScale();
+window.addEventListener('resize', syncArtboardScale);
 document.documentElement.classList.add('js');
 
 const menuButton = document.querySelector('.menu-toggle');
