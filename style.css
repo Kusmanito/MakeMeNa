@@ -19,20 +19,31 @@ body {
   position: relative;
   isolation: isolate;
   overflow-x: clip;
-  background:
-    radial-gradient(ellipse 32rem 23rem at -8% 45%, #d2e5f3 73%, transparent 76%),
-    radial-gradient(ellipse 30rem 24rem at 105% 58%, #d4e6f4 74%, transparent 77%),
-    linear-gradient(#edf4f8, #e6f0f7 65%, #f4f9fc);
+  background: linear-gradient(var(--page-sky, #e9f0f6), var(--page-floor, #f8fbfd) 900px) no-repeat, var(--page-floor, #f8fbfd);
 }
-body::before {
-  content: "";
+.page-about { --page-floor: #f5f9fc; }
+.page-promos, .page-masters, .page-training { --page-sky: #edf4f8; }
+.page-promos, .page-masters { --page-floor: #f4f9fc; }
+/* Keep the branches at their artboard size on wide screens while the sky and wave extend edge to edge. */
+.page-art {
   position: absolute;
   z-index: -1;
-  inset: auto 0 0;
-  height: 7rem;
-  background: var(--surface);
-  clip-path: shape(from 0 44%, curve to 50% 43% with 21% 0% / 34% 64%, curve to 100% 30% with 67% 12% / 80% 6%, line to 100% 100%, line to 0 100%, close);
+  inset: 0 0 auto;
+  height: min(62.5vw, 900px);
+  pointer-events: none;
+  overflow: hidden;
 }
+.page-art-fill { width: 100%; height: 100%; }
+.page-art-left, .page-art-right {
+  position: absolute;
+  top: 0;
+  display: block;
+  width: min(100%, 1440px);
+  height: auto;
+  overflow: hidden;
+}
+.page-art-left { left: 0; }
+.page-art-right { right: 0; }
 img { display: block; max-width: 100%; }
 a { color: inherit; }
 button { font: inherit; color: inherit; }
@@ -86,11 +97,8 @@ nav a:hover, nav a[aria-current] { background: #d5e2ed; }
 .header-button { flex: 0 0 auto; font-size: 13px; }
 .menu-toggle { display: none; }
 main { position: relative; z-index: 1; padding-block: 48px 65px; }
-.leaf { position: absolute; z-index: -1; width: clamp(150px, 24vw, 340px); pointer-events: none; }
-.leaf-left { top: 135px; left: max(-208px, calc((100% - 1770px) / 2)); transform: rotate(-15deg); }
-.leaf-right { right: max(-180px, calc((100% - 1770px) / 2)); top: min(70%, 650px); transform: scaleX(-1) rotate(-17deg); }
-.home-hero { position: relative; display: grid; grid-template-columns: 44% 1fr; min-height: min(720px, 76svh); align-items: center; }
-.home .home-photo { position: absolute; left: min(-44px, calc((1200px - 100vw) / 2)); bottom: -65px; height: min(74svh, 650px); width: auto; max-width: none; object-fit: contain; }
+.home-hero { position: relative; display: grid; grid-template-columns: 44% 1fr; min-height: min(680px, 69svh); align-items: center; }
+.home .home-photo { display: none; }
 .home-copy { grid-column: 2; z-index: 1; padding-block: 18px 62px; }
 .intro { font: italic 400 clamp(1.25rem, 2vw, 1.8rem)/1.31 var(--heading); }
 .home-copy .intro { max-width: 600px; margin-block: 14px 20px; }
@@ -173,8 +181,6 @@ dd { margin: 0; white-space: nowrap; }
 @media (max-width: 1080px) {
   .header-inner { flex-wrap: wrap; padding-block: 12px; }
   nav { order: 2; width: 100%; justify-content: center; }
-  .leaf-left { top: 175px; }
-  .home .home-photo { height: min(56svh,540px); }
 }
 @media (max-width: 720px) {
   .wrap { width: min(100% - 38px, 1200px); }
@@ -191,12 +197,11 @@ dd { margin: 0; white-space: nowrap; }
   main { padding-block: 30px 50px; }
   .split, .visit, .examples-intro, .master-grid, .offer-grid, .topic-grid { grid-template-columns: 1fr; gap: 14px; }
   .home-hero { display: flex; flex-direction: column-reverse; gap: 0; min-height: 0; }
-  .home .home-photo { position: static; max-width: 100%; height: auto; max-height: 340px; align-self: start; margin: 0 0 -50px -19px; }
+  .page-art { height: 100%; }
+  .scene-hand { display: none; }
+  .home .home-photo { display: block; position: static; max-width: 100%; height: auto; max-height: 340px; align-self: start; margin: 0 0 -50px -19px; }
   .home-copy { padding: 12px 0 0; }
   .benefits { flex-wrap: wrap; font-size: 12px; }
-  .leaf { opacity: .46; }
-  .leaf-left { left: -111px; top: 125px; }
-  .leaf-right { right: -105px; }
   .promos { min-height: 0; }
   .service-grid { display: flex; overflow: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
   .service-card { flex: 0 0 100%; scroll-snap-align: start; }

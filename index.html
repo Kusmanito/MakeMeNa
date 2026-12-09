@@ -8,7 +8,18 @@
   <link rel="stylesheet" href="style.css">
   <script src="site.js" defer></script>
 </head>
-<body class="home">
+<body class="page-home home">
+  <div class="page-art" aria-hidden="true">
+    <img class="page-art-fill" src="assets/backdrop-home.svg" alt="">
+    <svg class="page-art-left" focusable="false" viewBox="0 0 1440 900">
+    <image href="assets/eucalyptus.png" width="420" height="229" opacity=".9" transform="matrix(.97 -.3 .3 .97 -302 320)"/>
+    <image href="assets/eucalyptus.png" width="420" height="229" opacity=".9" transform="matrix(.99 .1 -.1 .99 -278 393) translate(0 229) scale(1 -1)"/>
+    <image class="scene-hand" href="assets/hand.png" x="0" y="178" width="1053" height="660"/>
+    </svg>
+    <svg class="page-art-right" focusable="false" viewBox="0 0 1440 900">
+    <image href="assets/eucalyptus.png" width="420" height="229" opacity=".9" transform="matrix(1.16 .35 -.35 1.16 1284 557) translate(420 0) scale(-1 1)"/>
+    </svg>
+  </div>
   <a class="skip" href="#content">К содержанию</a>
   <header class="header">
     <div class="header-inner wrap">
@@ -34,8 +45,6 @@
       </div>
     </section>
 </main>
-  <img class="leaf leaf-left" src="assets/eucalyptus.png" alt="">
-  <img class="leaf leaf-right" src="assets/eucalyptus.png" alt="">
   <dialog class="contact-dialog" aria-labelledby="contact-title">
     <form method="dialog"><button class="close" type="submit" aria-label="Закрыть">×</button></form>
     <h2 id="contact-title">Связаться со студией</h2>
