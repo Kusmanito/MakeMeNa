@@ -1,11 +1,20 @@
-const desktop = matchMedia('(min-width: 1081px)');
+const desktop = matchMedia('(width > 900px), (width > 720px) and (orientation: landscape)');
+const root = document.documentElement;
+root.classList.add('js');
+
 function syncArtboardScale() {
-  const scale = desktop.matches ? document.documentElement.clientWidth / 1440 : 1;
-  document.documentElement.style.setProperty('--artboard-scale', scale);
+  const { innerWidth: width, innerHeight: height } = window;
+  root.style.setProperty('--viewport-width', width + 'px');
+  if (desktop.matches) {
+    const scale = Math.min(width / 1440, height / 900);
+    root.style.setProperty('--artboard-scale', scale);
+    root.style.setProperty('--desktop-width', width / scale + 'px');
+    return;
+  }
+
+  const contentHeight = document.body.offsetHeight;
+  root.style.setProperty('--artboard-scale', contentHeight > height ? (height - 1) / contentHeight : 1);
 }
-syncArtboardScale();
-window.addEventListener('resize', syncArtboardScale);
-document.documentElement.classList.add('js');
 
 const menuButton = document.querySelector('.menu-toggle');
 const navigation = document.querySelector('#navigation');
@@ -31,13 +40,38 @@ document.querySelectorAll('[data-contact]').forEach((link) => {
   });
 });
 
+const masterDialog = document.querySelector('#master-dialog');
+if (masterDialog && masterDialog.showModal) {
+  const description = masterDialog.querySelector('.master-description');
+  document.querySelectorAll('.master').forEach((card) => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'master-details';
+    button.textContent = 'Подробнее';
+    const name = card.querySelector('h2').textContent;
+    button.setAttribute('aria-label', 'Подробнее о мастере: ' + name);
+    button.addEventListener('click', () => {
+      masterDialog.querySelector('h2').textContent = name;
+      const paragraphs = card.querySelectorAll('.master-intro hr + p, :scope > p');
+      description.replaceChildren(...Array.from(paragraphs, (paragraph) => paragraph.cloneNode(true)));
+      masterDialog.showModal();
+      masterDialog.scrollTop = 0;
+    });
+    card.append(button);
+  });
+  root.classList.add('master-details-ready');
+}
+
+syncArtboardScale();
+window.addEventListener('resize', syncArtboardScale);
+document.fonts.ready.then(syncArtboardScale);
+
 const carousel = document.querySelector('.carousel');
 if (carousel) {
   const track = carousel.querySelector('.service-grid');
   const cards = [...track.children];
   const dots = [...carousel.querySelectorAll('[data-slide]')];
   const status = carousel.querySelector('[data-slide-status]');
-  const mobile = matchMedia('(max-width: 720px)');
   let current = 0;
 
   function select(index, announce = true) {
@@ -48,7 +82,7 @@ if (carousel) {
 
   function show(index) {
     select(index);
-    if (mobile.matches) {
+    if (!desktop.matches) {
       track.scrollLeft = cards[current].offsetLeft - track.offsetLeft;
     } else {
       for (let i = 0; i < cards.length; i++) {
@@ -67,13 +101,13 @@ if (carousel) {
     show(current + (event.key === 'ArrowRight' ? 1 : -1));
   });
   track.addEventListener('scroll', () => {
-    if (!mobile.matches) return;
+    if (desktop.matches) return;
     const stride = cards[1].offsetLeft - cards[0].offsetLeft;
     if (stride > 0) select(Math.round(track.scrollLeft / stride), false);
   }, { passive: true });
-  mobile.addEventListener('change', () => {
+  desktop.addEventListener('change', () => {
     track.append(...cards);
-    if (!mobile.matches) track.scrollLeft = 0;
+    if (desktop.matches) track.scrollLeft = 0;
     show(current);
   });
 }
