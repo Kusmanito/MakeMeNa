@@ -80,11 +80,11 @@ body {
 .page-about { --page-floor: #f5f9fc; }
 .page-promos, .page-masters, .page-training { --page-sky: #edf4f8; }
 .page-promos, .page-masters { --page-floor: #f4f9fc; }
-/* The backdrop stretches horizontally from a 1440 × 900 viewBox.
-   Keep the sprig centres at the same relative positions as the colour patches. */
+/* Side washes use the same coordinates as the 1440 × 900 backgrounds.
+   The soft edge keeps the foliage inside the colour, clear of the white wave. */
 .page-art {
-  --space: clamp(0px, (var(--desktop-width, 1440px) - 1440px) / 2, 255px);
-  --open-angle: atan2(var(--space), 420px);
+  --gutter: clamp(0px, (var(--desktop-width, 1440px) - 1440px) / 2, 300px);
+  --spread: atan2(var(--gutter), 760px);
   position: absolute;
   z-index: -1;
   inset: 0 0 auto;
@@ -93,85 +93,136 @@ body {
   overflow: hidden;
 }
 .page-art-fill { width: 100%; height: 100%; }
-.page-art::before, .page-art::after {
+.foliage {
+  position: absolute;
+  mix-blend-mode: multiply;
+  opacity: .78;
+  overflow: hidden;
+  mask-image:
+    linear-gradient(to right, transparent 0%, #0009 24%, #000 60%, #000 91%, transparent),
+    linear-gradient(transparent, #000 11%, #000 57%, transparent 98%);
+  mask-composite: intersect;
+}
+.foliage::before, .foliage::after {
   content: "";
   position: absolute;
+  /* Leave room for the tip when turning an upright branch. */
+  right: max(4%, calc(var(--length) * sin(var(--angle)) * -.2 + 5px));
+  top: 10%;
+  width: var(--length);
   aspect-ratio: 420 / 229;
+  transform-origin: top right;
+  transform: rotate(var(--angle));
+  mask-image: linear-gradient(95deg, transparent 10%, #000 61%);
   background: url("assets/eucalyptus.png") center / contain no-repeat;
-  opacity: .76;
 }
-.page-art::before {
-  left: var(--left-x);
-  top: var(--left-y);
-  width: var(--left-size);
-  transform: translate(-50%, -50%) rotate(var(--left-angle));
+.foliage::before {
+  top: 52%;
+  right: 14%;
+  width: calc(var(--length) * .64);
+  opacity: .33;
+  transform: rotate(9deg);
 }
-.page-art::after {
-  right: var(--right-x);
-  top: var(--right-y);
-  width: var(--right-size);
-  transform: translate(50%, -50%) scaleX(-1) rotate(var(--right-angle));
+.page-home .foliage-right::before,
+.page-promos .foliage-right::before,
+.page-services .foliage-right::before {
+  top: 4%;
+  right: 44%;
+  width: calc(var(--length) * .5);
+  transform: rotate(-42deg);
 }
+.foliage-left {
+  left: 7px;
+  top: var(--left-top);
+  width: var(--left-width);
+  height: var(--left-height);
+  --length: var(--left-length);
+  --angle: var(--left-angle);
+}
+.foliage-right {
+  right: 7px;
+  top: var(--right-top);
+  width: var(--right-width);
+  height: var(--right-height);
+  --length: var(--right-length);
+  --angle: var(--right-angle);
+  transform: scaleX(-1);
+}
+
 .page-home .page-art {
-  --left-x: 55px;
-  --left-y: 340px;
-  --left-size: 130px;
-  --left-angle: -56deg;
-  --right-x: 8.7%;
-  --right-y: 695px;
-  --right-size: min(13%, 232px);
-  --right-angle: -6deg;
+  --left-top: 215px;
+  --stem-fade: 46%;
+  --left-width: 106px;
+  --left-height: 253px;
+  --left-length: 254px;
+  --left-angle: -25deg;
+  --right-top: 606px;
+  --right-width: min(14.5%, 290px);
+  --right-height: 183px;
+  --right-length: 353px;
+  --right-angle: -1deg;
 }
 .page-about .page-art {
-  --left-x: calc(4.5% + var(--space) * .1);
-  --left-y: 468px;
-  --left-size: min(10%, 174px);
-  --left-angle: calc(-52deg + var(--open-angle) * .62);
-  --right-x: 5.5%;
-  --right-y: 815px;
-  --right-size: min(9.3%, 172px);
-  --right-angle: -11deg;
+  --left-top: 347px;
+  --left-width: min(8.3%, 153px);
+  --left-height: 198px;
+  --left-length: 264px;
+  --left-angle: -18deg;
+  --right-top: 707px;
+  --right-width: min(10.3%, 210px);
+  --right-height: 185px;
+  --right-length: 259px;
+  --right-angle: -4deg;
 }
 .page-services .page-art {
-  --left-x: calc(3.2% + var(--space) * .38);
-  --left-y: 666px;
-  --left-size: min(8%, 171px);
-  --left-angle: calc(-58deg + var(--open-angle));
-  --right-x: 11%;
-  --right-y: 219px;
-  --right-size: min(12%, 190px);
-  --right-angle: 4deg;
+  --left-top: 553px;
+  --left-width: calc(78px + .65 * var(--gutter));
+  --left-height: 243px;
+  --left-length: calc(221px + var(--gutter) * .33);
+  --left-angle: calc(-33deg + var(--spread));
+  --right-top: 163px;
+  --right-width: min(18%, 302px);
+  --right-height: 122px;
+  --right-length: 348px;
+  --right-angle: 7deg;
 }
 .page-promos .page-art {
-  --left-x: calc(4.3% + var(--space) * .33);
-  --left-y: 694px;
-  --left-size: min(10%, 182px);
-  --left-angle: calc(-54deg + var(--open-angle));
-  --right-x: 10%;
-  --right-y: 240px;
-  --right-size: min(14%, 226px);
-  --right-angle: -6deg;
+  --left-top: 586px;
+  --left-width: calc(105px + .48 * var(--gutter));
+  --left-height: 215px;
+  --left-length: 273px;
+  --left-angle: calc(-28deg + var(--spread));
+  --right-top: 181px;
+  --right-width: min(16%, 300px);
+  --right-height: 153px;
+  --right-length: 309px;
+  --right-angle: 2deg;
 }
 .page-masters .page-art {
-  --left-x: calc(4% + var(--space) * .32);
-  --left-y: 558px;
-  --left-size: min(9.5%, 207px);
-  --left-angle: calc(-57deg + var(--open-angle));
-  --right-x: calc(4% + var(--space) * .32);
-  --right-y: 318px;
-  --right-size: min(9%, 167px);
-  --right-angle: calc(-54deg + var(--open-angle));
+  --left-top: 395px;
+  --left-width: calc(93px + .6 * var(--gutter));
+  --left-height: 289px;
+  --left-length: calc(280px + var(--gutter) * .28);
+  --left-angle: calc(-38deg + var(--spread));
+  --right-top: 232px;
+  --right-width: calc(94px + .5 * var(--gutter));
+  --right-height: 216px;
+  --right-length: 235px;
+  --right-angle: calc(-26deg + var(--spread));
 }
 .page-training .page-art {
-  --left-x: calc(4.4% + var(--space) * .33);
-  --left-y: 681px;
-  --left-size: min(10%, 197px);
-  --left-angle: calc(-54deg + var(--open-angle));
-  --right-x: calc(4.3% + var(--space) * .33);
-  --right-y: 414px;
-  --right-size: min(9.5%, 207px);
-  --right-angle: calc(-56deg + var(--open-angle));
+  --left-top: 574px;
+  --left-width: calc(105px + .55 * var(--gutter));
+  --left-height: 215px;
+  --left-length: 237px;
+  --left-angle: calc(-30deg + var(--spread));
+  --right-top: 256px;
+  --right-width: calc(104px + .63 * var(--gutter));
+  --right-height: 307px;
+  --right-length: 302px;
+  --right-angle: calc(-34deg + var(--spread));
 }
+
 .scene-hand {
   position: absolute;
   top: 178px;
@@ -388,30 +439,25 @@ dd { margin: 0; white-space: nowrap; }
       radial-gradient(ellipse 34vw 20dvh at var(--sprig-x) 81%, var(--lower-patch) 61%, transparent 87%),
       linear-gradient(var(--page-sky, #e9f0f6), #e5eff6);
   }
-  .page-art-fill { display: none; }
-  .page-art::before, .page-art::after { display: none; }
-  /* The lower patch and its sprig share a centre above the wave.
-     Use only the space remaining below the content. */
+  .page-art-fill, .foliage-left { display: none; }
   body {
     --sprig-x: 78%;
     --sprig-flip: -1;
     --lower-patch: #f2e3e7;
     --upper-patch: #d4e6f4;
   }
-  .page-home::after, .sprig-room body::after {
-    content: "";
-    position: absolute;
-    z-index: -1;
+  .page-home { --sprig-room: 12%; }
+  .foliage-right {
     left: var(--sprig-x);
-    bottom: calc(100% - 88dvh / var(--artboard-scale, 1));
-    height: clamp(0px, 88dvh - 100%, 14dvh);
-    width: min(29vw, 155px);
+    top: auto;
+    bottom: 12%;
+    width: min(35vw, 210px);
+    height: min(var(--sprig-room, 0px), 12%, 124px);
     transform: translateX(-50%) scaleX(var(--sprig-flip));
-    background: url("assets/eucalyptus.png") center / contain no-repeat;
-    pointer-events: none;
-    opacity: .72;
+    opacity: .68;
+    --length: 139%;
+    --angle: 0deg;
   }
-  .page-home::after { height: 14dvh; }
   .page-home { --upper-position: 20% 65%; }
   .page-about { --upper-position: 8% 52%; }
   .page-services { --upper-position: 100% 30%; }
@@ -483,6 +529,12 @@ dd { margin: 0; white-space: nowrap; }
 .visit .detail-photo { display: none; }
 
 @media (width > 900px), (width > 720px) and (orientation: landscape) {
+  .foliage-light { opacity: .61; }
+  .foliage-light::before { display: none; }
+  .foliage-left::after,
+  :is(.page-training, .page-masters) .foliage-right::after {
+    mask-image: linear-gradient(55deg, transparent var(--stem-fade, calc(46% - .38 * var(--gutter))), #000 65%);
+  }
   :root { background: transparent; }
   body {
     width: var(--desktop-width, 1440px);
