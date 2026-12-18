@@ -62,6 +62,24 @@ if (masterDialog && masterDialog.showModal) {
   root.classList.add('master-details-ready');
 }
 
+const motionAllowed = matchMedia('(prefers-reduced-motion: no-preference)');
+
+function revealCards(cards, direction) {
+  if (!motionAllowed.matches || !direction) return;
+  cards.forEach((card, index) => {
+    card.getAnimations().forEach(animation => animation.cancel());
+    card.animate([
+      { opacity: 0.45, transform: 'translateX(' + direction * 14 + 'px)' },
+      { opacity: 1, transform: 'none' }
+    ], {
+      duration: 330,
+      delay: (direction > 0 ? index : cards.length - index - 1) * 35,
+      easing: 'cubic-bezier(.22, 1, .36, 1)',
+      fill: 'backwards'
+    });
+  });
+}
+
 const slider = document.querySelector('.deal-slider');
 if (slider) {
   const deals = [...slider.querySelectorAll('.deal')];
@@ -71,6 +89,7 @@ if (slider) {
   let page = 0;
 
   function selectPage(index) {
+    const direction = Math.sign(index - page);
     page = (index + count) % count;
     deals.forEach((card, i) => {
       card.hidden = Math.floor(i / pageSize) !== page;
@@ -79,6 +98,7 @@ if (slider) {
       button.setAttribute('aria-pressed', String(i === page));
     });
     syncArtboardScale();
+    revealCards(deals.filter(card => !card.hidden), direction);
   }
 
   for (let i = 0; i < count; i++) {
@@ -112,13 +132,18 @@ if (carousel) {
   }
 
   function show(index) {
+    const direction = Math.sign(index - current);
     select(index);
     if (!desktop.matches) {
-      track.scrollLeft = cards[current].offsetLeft - track.offsetLeft;
+      track.scrollTo({
+        left: cards[current].offsetLeft - track.offsetLeft,
+        behavior: motionAllowed.matches && direction ? 'smooth' : 'instant'
+      });
     } else {
       for (let i = 0; i < cards.length; i++) {
         track.append(cards[(current + i) % cards.length]);
       }
+      revealCards([...track.children], direction);
     }
   }
 
@@ -131,7 +156,7 @@ if (carousel) {
     event.preventDefault();
     show(current + (event.key === 'ArrowRight' ? 1 : -1));
   });
-  track.addEventListener('scroll', () => {
+  track.addEventListener('onscrollend' in track ? 'scrollend' : 'scroll', () => {
     if (desktop.matches) return;
     const stride = cards[1].offsetLeft - cards[0].offsetLeft;
     if (stride > 0) select(Math.round(track.scrollLeft / stride), false);
