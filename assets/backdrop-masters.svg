@@ -1,14 +1,15 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1440" height="900" viewBox="0 0 1440 900" preserveAspectRatio="none">
-<defs>
-  <linearGradient id="bg" x2="0" y2="1"><stop offset=".12" stop-color="#EDF4F8" /><stop offset=".54" stop-color="#E5F0F7" /><stop offset="1" stop-color="#F2F7FA" /></linearGradient>
-  <linearGradient id="s" x2="1" y2="1"><stop stop-color="#D2E5F3" /><stop offset="1" stop-color="#DCEAF5" /></linearGradient>
-  <filter id="soft" x="-35%" y="-35%" width="170%" height="170%">
-    <feGaussianBlur stdDeviation="11"/>
-  </filter>
-</defs>
-<rect width="1440" height="900" fill="url(#bg)"/>
-<g fill="url(#s)" filter="url(#soft)">
-  <path d="M-60 515 C58 383 153 513 281 465 S496 535 403 667 S180 875 -60 766 Z"/>
-  <path d="M1500 178 C1348 113 1130 106 1030 227 S1101 395 1235 404 S1395 529 1500 464 Z"/>
-</g>
-<path d="M0 861C310 814 532 889 826 857C1117 825 1261 818 1440 858V900H0Z" fill="#F4F9FC" /></svg>
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop offset="0" stop-color="#EDF4F8"/>
+      <stop offset="1" stop-color="#E3ECF4"/>
+    </linearGradient>
+    <filter id="soft" x="-35%" y="-35%" width="170%" height="170%">
+      <feGaussianBlur stdDeviation="13"/>
+    </filter>
+  </defs>
+  <rect width="1440" height="900" fill="url(#sky)"/>
+  <path d="M-59 282C71 257 145 373 253 417S387 652 240 685S49 833-56 779Z" fill="#D3E5F3" filter="url(#soft)"/>
+  <path d="M827 238C871 145 995 185 1081 142S1370 108 1504 251V493C1405 555 1250 502 1163 396S754 400 827 238Z" fill="#D3E5F3" filter="url(#soft)"/>
+  <path d="M0 861C310 814 532 889 826 857C1117 825 1261 818 1440 858V900H0Z" fill="#F4F9FC" />
+</svg>

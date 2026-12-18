@@ -4,11 +4,12 @@
       <stop offset="0" stop-color="#E9F0F6"/>
       <stop offset="1" stop-color="#E3ECF4"/>
     </linearGradient>
-    <filter id="soft" x="-45%" y="-45%" width="190%" height="190%"><feGaussianBlur stdDeviation="10"/></filter>
-    <radialGradient id="pink" cx=".59" cy=".58" r=".61"><stop offset=".48" stop-color="#F3DFE4"/><stop offset="1" stop-color="#F3DFE4" stop-opacity="0"/></radialGradient>
+    <filter id="soft" x="-35%" y="-35%" width="170%" height="170%">
+      <feGaussianBlur stdDeviation="13"/>
+    </filter>
   </defs>
   <rect width="1440" height="900" fill="url(#sky)"/>
-  <path d="M0 497C44 484 84 515 106 545C113 575 101 603 79 621C67 637 74 655 55 667C39 682 18 687 0 681Z" fill="#E1EBF3"/>
+  <path d="M-50 267C87 250 118 360 125 437S208 535 128 621L-50 682Z" fill="#D3E5F3" filter="url(#soft)"/>
   <path d="M0 719C53 701 51 650 70 618C83 595 92 577 112 561C246 559 377 582 543 598C664 611 762 615 861 608C999 598 1114 576 1235 557C1319 543 1395 531 1440 523V900H0Z" fill="#F5F9FC"/>
-  <path d="M1260 900C1278 849 1296 809 1329 781C1378 738 1437 690 1480 708L1480 922Z" fill="url(#pink)" filter="url(#soft)"/>
+  <path d="M1116 900C1158 826 1212 840 1257 765S1386 646 1494 695V952H1111Z" fill="#F2E0E5" filter="url(#soft)"/>
 </svg>
