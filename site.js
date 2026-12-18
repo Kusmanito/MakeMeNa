@@ -13,6 +13,7 @@ function syncArtboardScale() {
   }
 
   const contentHeight = document.body.offsetHeight;
+  root.classList.toggle('sprig-room', height * .88 - contentHeight >= 52);
   root.style.setProperty('--artboard-scale', contentHeight > height ? (height - 1) / contentHeight : 1);
 }
 

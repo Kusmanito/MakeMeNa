@@ -80,11 +80,11 @@ body {
 .page-about { --page-floor: #f5f9fc; }
 .page-promos, .page-masters, .page-training { --page-sky: #edf4f8; }
 .page-promos, .page-masters { --page-floor: #f4f9fc; }
-/* Each stem starts at the edge of the canvas. Open up the branches
-   as the space around the centred 1440px layout grows. */
+/* The backdrop stretches horizontally from a 1440 × 900 viewBox.
+   Keep the sprig centres at the same relative positions as the colour patches. */
 .page-art {
-  --gutter: clamp(0px, (var(--desktop-width, 1440px) - 1440px) / 2, 260px);
-  --tilt: atan2(var(--gutter), 550px);
+  --space: clamp(0px, (var(--desktop-width, 1440px) - 1440px) / 2, 255px);
+  --open-angle: atan2(var(--space), 420px);
   position: absolute;
   z-index: -1;
   inset: 0 0 auto;
@@ -97,81 +97,80 @@ body {
   content: "";
   position: absolute;
   aspect-ratio: 420 / 229;
-  transform-origin: bottom left;
   background: url("assets/eucalyptus.png") center / contain no-repeat;
-  opacity: .72;
+  opacity: .76;
 }
 .page-art::before {
-  left: var(--left-inset);
-  bottom: var(--left-base);
+  left: var(--left-x);
+  top: var(--left-y);
   width: var(--left-size);
-  transform: rotate(var(--left-angle));
+  transform: translate(-50%, -50%) rotate(var(--left-angle));
 }
 .page-art::after {
-  left: calc(100% - var(--right-inset));
-  bottom: var(--right-base);
+  right: var(--right-x);
+  top: var(--right-y);
   width: var(--right-size);
-  transform: scaleX(-1) rotate(var(--right-angle));
+  transform: translate(50%, -50%) scaleX(-1) rotate(var(--right-angle));
 }
 .page-home .page-art {
-  --left-inset: -70px;
-  --left-base: 520px;
-  --left-size: 230px;
-  --left-angle: -22deg;
-  --right-inset: -24px;
-  --right-base: 39px;
-  --right-size: calc(281px + var(--gutter) * .48);
-  --right-angle: -16deg;
+  --left-x: 55px;
+  --left-y: 340px;
+  --left-size: 130px;
+  --left-angle: -56deg;
+  --right-x: 8.7%;
+  --right-y: 695px;
+  --right-size: min(13%, 232px);
+  --right-angle: -6deg;
 }
 .page-about .page-art {
-  --left-inset: -24px;
-  --left-base: 280px;
-  --left-size: calc(215px + var(--gutter) * .5);
-  --left-angle: calc(-33deg + var(--tilt));
-  --right-inset: calc(24px + var(--gutter) * .18);
-  --right-base: -24px;
-  --right-size: calc(212px + var(--gutter) * .55);
-  --right-angle: calc(-38deg + var(--tilt));
+  --left-x: calc(4.5% + var(--space) * .1);
+  --left-y: 468px;
+  --left-size: min(10%, 174px);
+  --left-angle: calc(-52deg + var(--open-angle) * .62);
+  --right-x: 5.5%;
+  --right-y: 815px;
+  --right-size: min(9.3%, 172px);
+  --right-angle: -11deg;
 }
 .page-services .page-art {
-  --left-inset: -37px;
-  --left-base: 603px;
-  --left-size: calc(203px + var(--gutter) * .20);
-  --left-angle: -7deg;
-  --right-inset: calc(14px + var(--gutter) * .14);
-  --right-base: -6px;
-  --right-size: calc(201px + var(--gutter) * .09);
-  --right-angle: -5deg;
+  --left-x: calc(3.2% + var(--space) * .38);
+  --left-y: 666px;
+  --left-size: min(8%, 171px);
+  --left-angle: calc(-58deg + var(--open-angle));
+  --right-x: 11%;
+  --right-y: 219px;
+  --right-size: min(12%, 190px);
+  --right-angle: 4deg;
 }
 .page-promos .page-art {
-  --left-inset: calc(27px + var(--gutter) * .15);
-  --left-base: -22px;
-  --left-size: calc(171px + var(--gutter) * .65);
-  --left-angle: calc(-45deg + var(--tilt));
-  --right-inset: -27px;
-  --right-base: 550px;
-  --right-size: calc(237px + var(--gutter) * .31);
-  --right-angle: -9deg;
+  --left-x: calc(4.3% + var(--space) * .33);
+  --left-y: 694px;
+  --left-size: min(10%, 182px);
+  --left-angle: calc(-54deg + var(--open-angle));
+  --right-x: 10%;
+  --right-y: 240px;
+  --right-size: min(14%, 226px);
+  --right-angle: -6deg;
 }
 .page-masters .page-art {
-  --left-inset: calc(27px + var(--gutter) * .13);
-  --left-base: -12px;
-  --left-size: calc(164px + var(--gutter) * .67);
-  --left-angle: calc(-45deg + var(--tilt));
-  --right-inset: -32px;
-  --right-base: calc(519px - var(--gutter) * .2);
-  --right-size: calc(202px + var(--gutter) * .39);
-  --right-angle: calc(-33deg + var(--tilt));
+  --left-x: calc(4% + var(--space) * .32);
+  --left-y: 558px;
+  --left-size: min(9.5%, 207px);
+  --left-angle: calc(-57deg + var(--open-angle));
+  --right-x: calc(4% + var(--space) * .32);
+  --right-y: 318px;
+  --right-size: min(9%, 167px);
+  --right-angle: calc(-54deg + var(--open-angle));
 }
 .page-training .page-art {
-  --left-inset: -21px;
-  --left-base: 395px;
-  --left-size: calc(205px + var(--gutter) * .64);
-  --left-angle: calc(-38deg + var(--tilt));
-  --right-inset: calc(32px + var(--gutter) * .14);
-  --right-base: -17px;
-  --right-size: calc(208px + var(--gutter) * .54);
-  --right-angle: calc(-46deg + var(--tilt));
+  --left-x: calc(4.4% + var(--space) * .33);
+  --left-y: 681px;
+  --left-size: min(10%, 197px);
+  --left-angle: calc(-54deg + var(--open-angle));
+  --right-x: calc(4.3% + var(--space) * .33);
+  --right-y: 414px;
+  --right-size: min(9.5%, 207px);
+  --right-angle: calc(-56deg + var(--open-angle));
 }
 .scene-hand {
   position: absolute;
@@ -385,39 +384,46 @@ dd { margin: 0; white-space: nowrap; }
     height: max(100%, calc(100dvh / var(--artboard-scale, 1)));
     background:
       url("assets/mobile-wave.svg") center bottom / 100% 11% no-repeat,
-      radial-gradient(ellipse 52vw 44vw at var(--cloud), #d4e6f4 52%, transparent 81%),
-      radial-gradient(ellipse 44vw 42vw at var(--blush), #f2e3e7 44%, transparent 80%),
+      radial-gradient(ellipse 52vw 44vw at var(--upper-position), var(--upper-patch) 52%, transparent 81%),
+      radial-gradient(ellipse 34vw 20dvh at var(--sprig-x) 81%, var(--lower-patch) 61%, transparent 87%),
       linear-gradient(var(--page-sky, #e9f0f6), #e5eff6);
   }
   .page-art-fill { display: none; }
   .page-art::before, .page-art::after { display: none; }
-  /* Leave the footer clear when the content fills the screen. */
-  body::after {
+  /* The lower patch and its sprig share a centre above the wave.
+     Use only the space remaining below the content. */
+  body {
+    --sprig-x: 78%;
+    --sprig-flip: -1;
+    --lower-patch: #f2e3e7;
+    --upper-patch: #d4e6f4;
+  }
+  .page-home::after, .sprig-room body::after {
     content: "";
     position: absolute;
     z-index: -1;
-    right: 0;
-    top: 100%;
-    width: min(41vw, 180px);
-    height: max(0px, 100dvh - 100%);
-    background: url("assets/eucalyptus.png") bottom left / contain no-repeat;
-    transform: scaleX(-1);
+    left: var(--sprig-x);
+    bottom: calc(100% - 88dvh / var(--artboard-scale, 1));
+    height: clamp(0px, 88dvh - 100%, 14dvh);
+    width: min(29vw, 155px);
+    transform: translateX(-50%) scaleX(var(--sprig-flip));
+    background: url("assets/eucalyptus.png") center / contain no-repeat;
     pointer-events: none;
-    opacity: .7;
+    opacity: .72;
   }
-  .page-home::after {
-    top: auto;
-    bottom: min(0px, 100% - 100dvh);
-    width: min(43vw, 230px);
-    height: min(28vw, 132px);
+  .page-home::after { height: 14dvh; }
+  .page-home { --upper-position: 20% 65%; }
+  .page-about { --upper-position: 8% 52%; }
+  .page-services { --upper-position: 100% 30%; }
+  .page-promos { --upper-position: 100% 42%; }
+  .page-masters { --upper-position: 92% 20%; }
+  .page-training { --upper-position: 0% 52%; }
+  :is(.page-services, .page-promos, .page-masters) {
+    --sprig-x: 22%;
+    --sprig-flip: 1;
+    --lower-patch: #d4e6f4;
+    --upper-patch: #f2e3e7;
   }
-  :is(.page-services, .page-masters)::after { left: 0; transform: none; }
-  .page-home { --cloud: 20% 72%; --blush: 105% 88%; }
-  .page-about { --cloud: 8% 52%; --blush: 99% 92%; }
-  .page-services { --cloud: 8% 30%; --blush: 98% 70%; }
-  .page-promos { --cloud: 100% 42%; --blush: 0% 86%; }
-  .page-masters { --cloud: 0% 74%; --blush: 92% 20%; }
-  .page-training { --cloud: 0% 52%; --blush: 100% 90%; }
   .scene-hand { display: none; }
   .home .home-photo { display: block; position: static; width: 100%; height: clamp(175px, 49svh, 510px); object-fit: cover; object-position: left bottom; align-self: start; margin: 0 0 -18px -18px; clip-path: ellipse(100% 97% at 0 0); }
   .home-copy { align-self: start; padding: 12px 0 0; }
