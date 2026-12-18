@@ -80,8 +80,11 @@ body {
 .page-about { --page-floor: #f5f9fc; }
 .page-promos, .page-masters, .page-training { --page-sky: #edf4f8; }
 .page-promos, .page-masters { --page-floor: #f4f9fc; }
-/* Anchor each sprig by its stem at the edge of the viewport. */
+/* Each stem starts at the edge of the canvas. Open up the branches
+   as the space around the centred 1440px layout grows. */
 .page-art {
+  --gutter: clamp(0px, (var(--desktop-width, 1440px) - 1440px) / 2, 260px);
+  --tilt: atan2(var(--gutter), 550px);
   position: absolute;
   z-index: -1;
   inset: 0 0 auto;
@@ -93,48 +96,83 @@ body {
 .page-art::before, .page-art::after {
   content: "";
   position: absolute;
-  width: 420px;
-  height: 229px;
+  aspect-ratio: 420 / 229;
+  transform-origin: bottom left;
   background: url("assets/eucalyptus.png") center / contain no-repeat;
-  opacity: .8;
+  opacity: .72;
 }
 .page-art::before {
-  left: 0;
-  bottom: 0;
-  transform-origin: bottom left;
-  transform: var(--left-sprig);
+  left: var(--left-inset);
+  bottom: var(--left-base);
+  width: var(--left-size);
+  transform: rotate(var(--left-angle));
 }
 .page-art::after {
-  right: 0;
-  bottom: 0;
-  transform-origin: bottom right;
-  transform: var(--right-sprig) scaleX(-1) translateX(100%);
+  left: calc(100% - var(--right-inset));
+  bottom: var(--right-base);
+  width: var(--right-size);
+  transform: scaleX(-1) rotate(var(--right-angle));
 }
-.page-home {
-  --left-sprig: translate(-137px, -553px) rotate(-8deg) scale(.74);
-  --right-sprig: translate(103px, -50px) rotate(8deg) scale(.79);
+.page-home .page-art {
+  --left-inset: -70px;
+  --left-base: 520px;
+  --left-size: 230px;
+  --left-angle: -22deg;
+  --right-inset: -24px;
+  --right-base: 39px;
+  --right-size: calc(281px + var(--gutter) * .48);
+  --right-angle: -16deg;
 }
-.page-about {
-  --left-sprig: translate(-81px, -209px) rotate(-22deg) scale(.54);
-  --right-sprig: translate(98px, 2px) rotate(10deg) scale(.64);
+.page-about .page-art {
+  --left-inset: -24px;
+  --left-base: 280px;
+  --left-size: calc(215px + var(--gutter) * .5);
+  --left-angle: calc(-33deg + var(--tilt));
+  --right-inset: calc(24px + var(--gutter) * .18);
+  --right-base: -24px;
+  --right-size: calc(212px + var(--gutter) * .55);
+  --right-angle: calc(-38deg + var(--tilt));
 }
-.page-services {
-  --left-sprig: translate(-46px, 33px) rotate(6deg) scale(.62);
-  --right-sprig: translate(65px, -629px) rotate(-6deg) scale(.63);
+.page-services .page-art {
+  --left-inset: -37px;
+  --left-base: 603px;
+  --left-size: calc(203px + var(--gutter) * .20);
+  --left-angle: -7deg;
+  --right-inset: calc(14px + var(--gutter) * .14);
+  --right-base: -6px;
+  --right-size: calc(201px + var(--gutter) * .09);
+  --right-angle: -5deg;
 }
-.page-promos {
-  --left-sprig: translate(-96px, -36px) rotate(-19deg) scale(.59);
-  --right-sprig: translate(88px, -550px) rotate(3deg) scale(.81);
+.page-promos .page-art {
+  --left-inset: calc(27px + var(--gutter) * .15);
+  --left-base: -22px;
+  --left-size: calc(171px + var(--gutter) * .65);
+  --left-angle: calc(-45deg + var(--tilt));
+  --right-inset: -27px;
+  --right-base: 550px;
+  --right-size: calc(237px + var(--gutter) * .31);
+  --right-angle: -9deg;
 }
-.page-masters {
-  --left-sprig: translate(-90px, -246px) rotate(-20deg) scale(.56);
-  --right-sprig: translate(84px, 12px) rotate(24deg) scale(.63);
+.page-masters .page-art {
+  --left-inset: calc(27px + var(--gutter) * .13);
+  --left-base: -12px;
+  --left-size: calc(164px + var(--gutter) * .67);
+  --left-angle: calc(-45deg + var(--tilt));
+  --right-inset: -32px;
+  --right-base: calc(519px - var(--gutter) * .2);
+  --right-size: calc(202px + var(--gutter) * .39);
+  --right-angle: calc(-33deg + var(--tilt));
 }
-.page-training {
-  --left-sprig: translate(346px, 46px) rotate(-11deg) scale(.7);
-  --right-sprig: translate(82px, -503px) rotate(16deg) scale(.63);
+.page-training .page-art {
+  --left-inset: -21px;
+  --left-base: 395px;
+  --left-size: calc(205px + var(--gutter) * .64);
+  --left-angle: calc(-38deg + var(--tilt));
+  --right-inset: calc(32px + var(--gutter) * .14);
+  --right-base: -17px;
+  --right-size: calc(208px + var(--gutter) * .54);
+  --right-angle: calc(-46deg + var(--tilt));
 }
-.page-training .page-art::before { left: calc(50% - 720px); }
 .scene-hand {
   position: absolute;
   top: 178px;
@@ -352,39 +390,34 @@ dd { margin: 0; white-space: nowrap; }
       linear-gradient(var(--page-sky, #e9f0f6), #e5eff6);
   }
   .page-art-fill { display: none; }
-  .page-art::before, .page-art::after { opacity: .68; }
-  .page-home {
-    --cloud: 20% 72%;
-    --blush: 105% 88%;
-    --right-sprig: translate(26px, -4vh) rotate(13deg) scale(.35);
+  .page-art::before, .page-art::after { display: none; }
+  /* Leave the footer clear when the content fills the screen. */
+  body::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    right: 0;
+    top: 100%;
+    width: min(41vw, 180px);
+    height: max(0px, 100dvh - 100%);
+    background: url("assets/eucalyptus.png") bottom left / contain no-repeat;
+    transform: scaleX(-1);
+    pointer-events: none;
+    opacity: .7;
   }
-  .page-about {
-    --cloud: 8% 52%;
-    --blush: 99% 92%;
-    --right-sprig: translate(33px, 7px) rotate(7deg) scale(.31);
+  .page-home::after {
+    top: auto;
+    bottom: min(0px, 100% - 100dvh);
+    width: min(43vw, 230px);
+    height: min(28vw, 132px);
   }
-  .page-services {
-    --cloud: 8% 30%;
-    --blush: 98% 70%;
-    --left-sprig: translate(-31px, -2vh) rotate(-10deg) scale(.38);
-  }
-  .page-promos {
-    --cloud: 100% 42%;
-    --blush: 0% 86%;
-    --right-sprig: translate(17px, 8px) rotate(-5deg) scale(.29);
-  }
-  .page-masters {
-    --cloud: 0% 74%;
-    --blush: 92% 20%;
-    --left-sprig: translate(-40px, 6px) rotate(3deg) scale(.35);
-  }
-  .page-training {
-    --cloud: 0% 52%;
-    --blush: 100% 90%;
-    --right-sprig: translate(32px, 8px) rotate(10deg) scale(.34);
-  }
-  :is(.page-home, .page-about, .page-promos, .page-training) .page-art::before,
-  :is(.page-services, .page-masters) .page-art::after { display: none; }
+  :is(.page-services, .page-masters)::after { left: 0; transform: none; }
+  .page-home { --cloud: 20% 72%; --blush: 105% 88%; }
+  .page-about { --cloud: 8% 52%; --blush: 99% 92%; }
+  .page-services { --cloud: 8% 30%; --blush: 98% 70%; }
+  .page-promos { --cloud: 100% 42%; --blush: 0% 86%; }
+  .page-masters { --cloud: 0% 74%; --blush: 92% 20%; }
+  .page-training { --cloud: 0% 52%; --blush: 100% 90%; }
   .scene-hand { display: none; }
   .home .home-photo { display: block; position: static; width: 100%; height: clamp(175px, 49svh, 510px); object-fit: cover; object-position: left bottom; align-self: start; margin: 0 0 -18px -18px; clip-path: ellipse(100% 97% at 0 0); }
   .home-copy { align-self: start; padding: 12px 0 0; }
