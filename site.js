@@ -62,6 +62,37 @@ if (masterDialog && masterDialog.showModal) {
   root.classList.add('master-details-ready');
 }
 
+const slider = document.querySelector('.deal-slider');
+if (slider) {
+  const deals = [...slider.querySelectorAll('.deal')];
+  const dots = slider.querySelector('.dots');
+  const pageSize = 3;
+  const count = Math.ceil(deals.length / pageSize);
+  let page = 0;
+
+  function selectPage(index) {
+    page = (index + count) % count;
+    deals.forEach((card, i) => {
+      card.hidden = Math.floor(i / pageSize) !== page;
+    });
+    [...dots.children].forEach((button, i) => {
+      button.setAttribute('aria-pressed', String(i === page));
+    });
+    syncArtboardScale();
+  }
+
+  for (let i = 0; i < count; i++) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.setAttribute('aria-label', 'Акции, страница ' + (i + 1));
+    button.addEventListener('click', () => selectPage(i));
+    dots.append(button);
+  }
+  slider.querySelector('.prev').addEventListener('click', () => selectPage(page - 1));
+  slider.querySelector('.next').addEventListener('click', () => selectPage(page + 1));
+  selectPage(0);
+}
+
 syncArtboardScale();
 window.addEventListener('resize', syncArtboardScale);
 document.fonts.ready.then(syncArtboardScale);
